@@ -19,7 +19,7 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password) => {
     try {
-      const response = await fetch('http://localhost:5000/api/users/login', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/users/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -37,15 +37,16 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const signup = async (name, email, password) => {
+const signup = async (name, email, password) => {
     try {
-      const response = await fetch('http://localhost:5000/api/users/register', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/users/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password }),
       });
+
       const data = await response.json();
-      
+
       if (response.ok) {
         setUser(data);
         return { success: true };
@@ -55,7 +56,7 @@ export function AuthProvider({ children }) {
     } catch (error) {
       return { success: false, message: 'Server error. Please try again later.' };
     }
-  };
+};
 
   const logout = () => {
     setUser(null);
