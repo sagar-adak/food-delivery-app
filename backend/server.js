@@ -17,7 +17,7 @@ const app = express();
 app.use(cors({
     origin: [
         "http://localhost:5173",
-        "https://food-delivery-app.vercel.app"
+        "https://food-delivery-app-nine-pi.vercel.app"
     ],
     credentials: true
 }));
