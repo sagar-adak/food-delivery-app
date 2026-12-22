@@ -13,7 +13,7 @@ export default function ManageFoods() {
 
   const fetchFoods = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/foods');
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/foods`);
       if (!response.ok) throw new Error('Failed to fetch foods');
       const data = await response.json();
       setFoods(data);
@@ -28,7 +28,7 @@ export default function ManageFoods() {
     if (window.confirm('Are you sure you want to delete this food item?')) {
       try {
         const userInfo = JSON.parse(localStorage.getItem('userInfo'));
-        const response = await fetch(`http://localhost:5000/api/admin/foods/${id}`, {
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/foods/${id}`, {
           method: 'DELETE',
           headers: {
             Authorization: `Bearer ${userInfo.token}`,

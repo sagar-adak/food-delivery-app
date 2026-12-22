@@ -21,7 +21,7 @@ export default function FoodDetails() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/foods/${id}`)
+    fetch(`${import.meta.env.VITE_API_URL}/api/foods/${id}`)
       .then(res => res.json())
       .then(data => {
         if (data && (data._id || data.id)) {
@@ -135,7 +135,7 @@ export default function FoodDetails() {
                   onClick={async () => {
                     if (window.confirm("Are you sure you want to delete this item?")) {
                       try {
-                        const res = await fetch(`http://localhost:5000/api/foods/${item._id}`, {
+                        fetch(`${import.meta.env.VITE_API_URL}/api/foods/${item._id}`, {
                           method: 'DELETE',
                           headers: { Authorization: `Bearer ${userInfo?.token}` }
                         });

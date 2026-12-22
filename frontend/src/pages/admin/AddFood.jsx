@@ -25,7 +25,7 @@ export default function AddFood() {
 
     try {
       const userInfo = JSON.parse(localStorage.getItem('userInfo'));
-      const response = await fetch('http://localhost:5000/api/admin/foods', {
+       const response = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/foods`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

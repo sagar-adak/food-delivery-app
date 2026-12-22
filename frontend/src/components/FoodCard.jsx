@@ -26,7 +26,7 @@ export default function FoodCard({ item }) {
     e.preventDefault();
     if (window.confirm("Are you sure you want to delete this item?")) {
       try {
-        const res = await fetch(`http://localhost:5000/api/foods/${item._id}`, {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/foods/${item._id}`, {
           method: 'DELETE',
           headers: {
             Authorization: `Bearer ${userInfo?.token}`

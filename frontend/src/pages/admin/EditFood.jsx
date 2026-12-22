@@ -20,7 +20,7 @@ export default function EditFood() {
   useEffect(() => {
     const fetchFood = async () => {
       try {
-        const response = await fetch(`http://localhost:5000/api/foods/${id}`);
+         const response = await fetch(`${import.meta.env.VITE_API_URL}/api/foods/${id}`);
         if (!response.ok) throw new Error('Food not found');
         const food = await response.json();
         
@@ -52,7 +52,7 @@ export default function EditFood() {
 
     try {
       const userInfo = JSON.parse(localStorage.getItem('userInfo'));
-      const response = await fetch(`http://localhost:5000/api/admin/foods/${id}`, {
+       const response = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/foods/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
